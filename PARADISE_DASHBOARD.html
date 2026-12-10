@@ -246,6 +246,46 @@ body::after{background:radial-gradient(circle,rgba(31,177,153,.12),transparent 6
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 </style>
+<style id="paradise-compact-tool-header">
+/* Compact tool view: remove the redundant title panel on every tool page. */
+.module-view .page-head{display:none!important}
+.module-view #frames{margin:0 auto!important;padding:0 0 8px!important}
+.module-view #frames iframe{
+  height:calc(100dvh - 84px)!important;
+  min-height:min(540px,calc(100dvh - 84px))!important;
+}
+/* Active menu name: clearer hierarchy with a restrained transition. */
+.topbar .crumb #breadcrumb{
+  display:inline-block;
+  max-width:min(42vw,520px);
+  font-size:15px!important;
+  line-height:1.2;
+  font-weight:780!important;
+  letter-spacing:.12px;
+  color:var(--text)!important;
+  text-shadow:0 0 16px rgba(53,201,226,.10);
+  transform-origin:left center;
+}
+.topbar .crumb #breadcrumb.crumb-title-animate{
+  animation:paradise-crumb-arrive .42s cubic-bezier(.2,.75,.25,1) both;
+}
+@keyframes paradise-crumb-arrive{
+  0%{opacity:0;transform:translate3d(0,5px,0) scale(.985);filter:blur(2px);text-shadow:0 0 0 rgba(53,201,226,0)}
+  65%{opacity:1;transform:translate3d(0,-1px,0) scale(1.005);filter:blur(0);text-shadow:0 0 13px rgba(53,201,226,.18)}
+  100%{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0);text-shadow:0 0 16px rgba(53,201,226,.10)}
+}
+@media(max-width:760px){
+  .module-view #frames{padding:0 8px 8px!important}
+  .module-view #frames iframe{
+    height:calc(100dvh - 74px)!important;
+    min-height:min(470px,calc(100dvh - 74px))!important;
+  }
+  .topbar .crumb #breadcrumb{font-size:14px!important;max-width:35vw}
+}
+@media(prefers-reduced-motion:reduce){
+  .topbar .crumb #breadcrumb.crumb-title-animate{animation:none!important}
+}
+</style>
 </head><body>
 <div class="ambient-grid" aria-hidden="true"></div>
 <button class="scrim" id="scrim" aria-label="Tutup menu"></button>
@@ -409,12 +449,20 @@ function updateSidebarAria() {
   const isOpen = innerWidth <= 760 ? document.body.classList.contains('mobile-open') : !document.body.classList.contains('collapsed');
   $('collapse').setAttribute('aria-expanded', String(isOpen));
 }
+function setBreadcrumbTitle(value) {
+  const breadcrumb = $('breadcrumb');
+  breadcrumb.classList.remove('crumb-title-animate');
+  breadcrumb.textContent = value;
+  // Restart the short entrance animation whenever the active menu changes.
+  void breadcrumb.offsetWidth;
+  breadcrumb.classList.add('crumb-title-animate');
+}
 function setPageMeta(index) {
   if (index === -1) {
     $('title').textContent = 'Workspace overview';
     $('subtitle').textContent = 'Semua utilitas dalam satu ruang kerja yang rapi.';
     $('eyebrow').textContent = 'COMMAND CENTER';
-    $('breadcrumb').textContent = 'Overview';
+    setBreadcrumbTitle('Overview');
     $('headTag').textContent = 'NEBULA EDITION · v3.0';
     return;
   }
@@ -422,12 +470,13 @@ function setPageMeta(index) {
   $('title').textContent = mod.name;
   $('subtitle').textContent = mod.description;
   $('eyebrow').textContent = 'WORKSPACE / ' + String(index + 1).padStart(2, '0');
-  $('breadcrumb').textContent = mod.name;
+  setBreadcrumbTitle(mod.name);
   $('headTag').textContent = 'ACTIVE TOOL · ' + String(index + 1).padStart(2, '0');
 }
 function openModule(index) {
   if (index !== -1 && (!Number.isInteger(index) || !modules[index])) return;
   active = index;
+  document.body.classList.toggle('module-view', index !== -1);
   closeMenu();
   $('home').hidden = index !== -1;
   $('frames').hidden = index === -1;

@@ -286,6 +286,56 @@ body::after{background:radial-gradient(circle,rgba(31,177,153,.12),transparent 6
   .topbar .crumb #breadcrumb.crumb-title-animate{animation:none!important}
 }
 </style>
+<style id="paradise-sidebar-spring-motion">
+/* PARADISE — restrained spring + stagger motion for the navigation rail. */
+:root{--nav-spring:cubic-bezier(.2,1.28,.34,1);--nav-ease:cubic-bezier(.2,.82,.24,1)}
+.sidebar{transition:width .56s var(--nav-spring),transform .56s var(--nav-spring),padding .42s var(--nav-ease)!important;will-change:width,transform}
+.main{transition:margin-left .56s var(--nav-spring)!important}
+#nav{position:relative;isolation:isolate}
+#nav .nav-item{
+  position:relative;
+  transition:background .24s var(--nav-ease),color .24s var(--nav-ease),border-color .24s var(--nav-ease),transform .48s var(--nav-spring),box-shadow .3s var(--nav-ease)!important;
+  animation:paradise-nav-stagger .58s var(--nav-ease) both;
+  animation-delay:calc(65ms + var(--nav-index,0)*38ms);
+  backface-visibility:hidden;
+}
+#homeNav{--nav-index:0}
+#nav .nav-item:hover{transform:translate3d(4px,0,0) scale(1.012)!important}
+#nav .nav-item:active{transform:translate3d(2px,0,0) scale(.985)!important;transition-duration:.12s!important}
+#nav .nav-item.active{transform:translate3d(0,0,0)!important}
+#nav .nav-item.active::before{content:none!important}
+#nav .nav-active-rail{
+  position:absolute;z-index:5;top:0;left:0;width:3px;height:25px;border-radius:0 5px 5px 0;
+  background:linear-gradient(180deg,#39c8ed,#42d1b3);
+  box-shadow:0 0 12px rgba(53,201,226,.52),0 0 24px rgba(66,209,179,.16);
+  opacity:1;pointer-events:none;
+  transform:translate3d(0,var(--nav-indicator-y,0px),0);
+  transform-origin:center;
+  transition:transform .62s cubic-bezier(.18,1.38,.32,1),opacity .2s ease,height .28s var(--nav-ease);
+  will-change:transform;
+}
+#nav .nav-active-rail[hidden]{display:none!important}
+#nav .nav-item.active{background:linear-gradient(105deg,rgba(19,133,185,.26),rgba(20,154,145,.13))!important}
+#nav .nav-item.active svg{transform:scale(1.045);transition:transform .42s var(--nav-spring),color .2s ease!important}
+#nav .nav-item svg{transition:transform .42s var(--nav-spring),color .22s ease,opacity .22s ease!important}
+#nav .nav-item span{transition:letter-spacing .32s var(--nav-ease),color .2s ease}
+#nav .nav-item:hover span{letter-spacing:.12px}
+@keyframes paradise-nav-stagger{
+  0%{opacity:0;left:-10px;filter:blur(3px)}
+  72%{opacity:1;left:1px;filter:blur(0)}
+  100%{opacity:1;left:0;filter:blur(0)}
+}
+@media(max-width:760px){
+  .sidebar,.collapsed .sidebar{transition:transform .56s var(--nav-spring),width .56s var(--nav-spring),padding .42s var(--nav-ease)!important}
+  #nav .nav-active-rail{height:25px}
+}
+@media(prefers-reduced-motion:reduce){
+  .sidebar,.main,#nav .nav-item,#nav .nav-item svg,#nav .nav-item span,#nav .nav-active-rail{
+    animation:none!important;transition:none!important;scroll-behavior:auto!important
+  }
+  #nav .nav-item{opacity:1!important;left:0!important;filter:none!important;transform:none!important}
+}
+</style>
 </head><body>
 <div class="ambient-grid" aria-hidden="true"></div>
 <button class="scrim" id="scrim" aria-label="Tutup menu"></button>
@@ -473,6 +523,33 @@ function setPageMeta(index) {
   setBreadcrumbTitle(mod.name);
   $('headTag').textContent = 'ACTIVE TOOL · ' + String(index + 1).padStart(2, '0');
 }
+function ensureNavIndicator() {
+  const nav = $('nav');
+  let indicator = nav.querySelector('.nav-active-rail');
+  if (!indicator) {
+    indicator = document.createElement('span');
+    indicator.className = 'nav-active-rail';
+    indicator.setAttribute('aria-hidden', 'true');
+    nav.append(indicator);
+  }
+  return indicator;
+}
+function moveNavIndicator() {
+  const nav = $('nav');
+  const indicator = ensureNavIndicator();
+  const target = nav.querySelector('.nav-item.active');
+  if (!target || target.hidden || target.offsetParent === null) {
+    indicator.hidden = true;
+    return;
+  }
+  const navRect = nav.getBoundingClientRect();
+  const targetRect = target.getBoundingClientRect();
+  const indicatorHeight = Math.min(25, targetRect.height - 12);
+  const y = targetRect.top - navRect.top + nav.scrollTop + (targetRect.height - indicatorHeight) / 2;
+  indicator.hidden = false;
+  indicator.style.height = indicatorHeight + 'px';
+  indicator.style.setProperty('--nav-indicator-y', y.toFixed(2) + 'px');
+}
 function openModule(index) {
   if (index !== -1 && (!Number.isInteger(index) || !modules[index])) return;
   active = index;
@@ -486,6 +563,7 @@ function openModule(index) {
     button.classList.toggle('active', selected);
     if (selected) button.setAttribute('aria-current', 'page'); else button.removeAttribute('aria-current');
   });
+  requestAnimationFrame(moveNavIndicator);
   setPageMeta(index);
   if (index === -1) return;
   const mod = modules[index];
@@ -510,6 +588,7 @@ function buildNav() {
   modules.forEach((mod, index) => {
     const navButton = document.createElement('button');
     navButton.className = 'nav-item';
+    navButton.style.setProperty('--nav-index', String(index + 1));
     navButton.dataset.index = String(index);
     navButton.title = mod.name;
     navButton.type = 'button';
@@ -560,6 +639,8 @@ function buildNav() {
   });
   $('moduleNav').append(navFragment);
   $('cards').append(cardFragment);
+  ensureNavIndicator();
+  requestAnimationFrame(moveNavIndicator);
   $('metricModules').textContent = String(modules.length);
   $('resultCount').textContent = modules.length + ' tools available';
   document.querySelector('.orb-label b').textContent = String(modules.length).padStart(2, '0');
@@ -577,6 +658,7 @@ function filterModules() {
   $('resultCount').textContent = count + (count === 1 ? ' tool available' : ' tools available');
   $('cardEmpty').hidden = count !== 0;
   $('navEmpty').hidden = count !== 0;
+  requestAnimationFrame(moveNavIndicator);
 }
 
 buildNav();
@@ -596,7 +678,8 @@ document.addEventListener('keydown', event => {
   if (event.key === 'Escape') { closeMenu(); $('search').blur(); }
   if (event.key === '/' && !['INPUT','TEXTAREA'].includes(document.activeElement?.tagName)) { event.preventDefault(); $('search').focus(); }
 });
-window.addEventListener('resize', updateSidebarAria);
+window.addEventListener('resize', () => { updateSidebarAria(); moveNavIndicator(); });
+$('nav').addEventListener('scroll', moveNavIndicator, { passive: true });
 window.addEventListener('message', event => {
   const trustedFrame = [...frames.values()].some(frame => frame.contentWindow === event.source);
   if (!trustedFrame || !event.data || event.data.type !== 'paradise:notify') return;

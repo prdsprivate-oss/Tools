@@ -336,10 +336,237 @@ body::after{background:radial-gradient(circle,rgba(31,177,153,.12),transparent 6
   #nav .nav-item{opacity:1!important;left:0!important;filter:none!important;transform:none!important}
 }
 </style>
+
+<style id="paradise-orange-flowing-stroke">
+/* PARADISE — orange Animated / Flowing Stroke for dashboard panels.
+   Decorative only: no buttons, handlers, or workspace logic are modified. */
+@property --paradise-flow-angle{
+  syntax:"<angle>";
+  inherits:false;
+  initial-value:0deg;
+}
+
+:root{
+  --paradise-orange:#ff7a18;
+  --paradise-orange-hot:#ffb454;
+  --paradise-orange-deep:#ff5b00;
+}
+
+.paradise-flow-stroke{
+  --paradise-flow-angle:0deg;
+  --paradise-flow-speed:4.2s;
+  border:1.8px solid transparent!important;
+  border-radius:inherit!important;
+  background-clip:padding-box,border-box!important;
+  background-origin:padding-box,border-box!important;
+  animation:paradise-orange-flow var(--paradise-flow-speed) linear infinite;
+  box-shadow:
+    0 12px 30px rgba(0,12,24,.16),
+    0 0 0 1px rgba(255,122,24,.045),
+    0 0 18px rgba(255,122,24,.07)!important;
+}
+
+.paradise-flow-stroke:hover{
+  box-shadow:
+    0 18px 42px rgba(0,12,24,.21),
+    0 0 0 1px rgba(255,122,24,.08),
+    0 0 26px rgba(255,122,24,.12)!important;
+}
+
+/* Keep every panel's existing interior appearance intact while adding the
+   animated orange border as the second background layer. */
+.welcome.paradise-flow-stroke{
+  background-image:
+    linear-gradient(112deg,#07344e 0%,#07556c 54%,#08736f 100%),
+    conic-gradient(
+      from var(--paradise-flow-angle),
+      transparent 0deg 292deg,
+      rgba(255,122,24,.18) 300deg,
+      rgba(255,122,24,.55) 312deg,
+      var(--paradise-orange) 323deg,
+      var(--paradise-orange-hot) 334deg,
+      var(--paradise-orange-deep) 343deg,
+      rgba(255,122,24,.22) 351deg,
+      transparent 359deg 360deg
+    )!important;
+}
+
+:root[data-theme="light"] .welcome.paradise-flow-stroke{
+  background-image:
+    linear-gradient(112deg,#07344e 0%,#07556c 54%,#08736f 100%),
+    conic-gradient(
+      from var(--paradise-flow-angle),
+      transparent 0deg 292deg,
+      rgba(255,122,24,.18) 300deg,
+      rgba(255,122,24,.55) 312deg,
+      var(--paradise-orange) 323deg,
+      var(--paradise-orange-hot) 334deg,
+      var(--paradise-orange-deep) 343deg,
+      rgba(255,122,24,.22) 351deg,
+      transparent 359deg 360deg
+    )!important;
+}
+
+.overview-stats .stat-card.paradise-flow-stroke:nth-child(1){
+  background-image:
+    linear-gradient(135deg,#0b5785,#0b6d8b),
+    conic-gradient(
+      from var(--paradise-flow-angle),
+      transparent 0deg 292deg,
+      rgba(255,122,24,.18) 300deg,
+      rgba(255,122,24,.55) 312deg,
+      var(--paradise-orange) 323deg,
+      var(--paradise-orange-hot) 334deg,
+      var(--paradise-orange-deep) 343deg,
+      rgba(255,122,24,.22) 351deg,
+      transparent 359deg 360deg
+    )!important;
+}
+
+.overview-stats .stat-card.paradise-flow-stroke:nth-child(2){
+  background-image:
+    linear-gradient(135deg,#075d68,#087b75),
+    conic-gradient(
+      from var(--paradise-flow-angle),
+      transparent 0deg 292deg,
+      rgba(255,122,24,.18) 300deg,
+      rgba(255,122,24,.55) 312deg,
+      var(--paradise-orange) 323deg,
+      var(--paradise-orange-hot) 334deg,
+      var(--paradise-orange-deep) 343deg,
+      rgba(255,122,24,.22) 351deg,
+      transparent 359deg 360deg
+    )!important;
+}
+
+.overview-stats .stat-card.paradise-flow-stroke:nth-child(3){
+  background-image:
+    linear-gradient(135deg,#124d7c,#17688a),
+    conic-gradient(
+      from var(--paradise-flow-angle),
+      transparent 0deg 292deg,
+      rgba(255,122,24,.18) 300deg,
+      rgba(255,122,24,.55) 312deg,
+      var(--paradise-orange) 323deg,
+      var(--paradise-orange-hot) 334deg,
+      var(--paradise-orange-deep) 343deg,
+      rgba(255,122,24,.22) 351deg,
+      transparent 359deg 360deg
+    )!important;
+}
+
+.result-pill.paradise-flow-stroke{
+  background-image:
+    linear-gradient(145deg,rgba(8,31,49,.88),rgba(11,43,64,.92)),
+    conic-gradient(
+      from var(--paradise-flow-angle),
+      transparent 0deg 292deg,
+      rgba(255,122,24,.18) 300deg,
+      rgba(255,122,24,.55) 312deg,
+      var(--paradise-orange) 323deg,
+      var(--paradise-orange-hot) 334deg,
+      var(--paradise-orange-deep) 343deg,
+      rgba(255,122,24,.22) 351deg,
+      transparent 359deg 360deg
+    )!important;
+}
+
+:root[data-theme="light"] .result-pill.paradise-flow-stroke{
+  background-image:
+    linear-gradient(145deg,#fff,#f3f8fa),
+    conic-gradient(
+      from var(--paradise-flow-angle),
+      transparent 0deg 292deg,
+      rgba(255,122,24,.18) 300deg,
+      rgba(255,122,24,.55) 312deg,
+      var(--paradise-orange) 323deg,
+      var(--paradise-orange-hot) 334deg,
+      var(--paradise-orange-deep) 343deg,
+      rgba(255,122,24,.22) 351deg,
+      transparent 359deg 360deg
+    )!important;
+}
+
+.home-note.paradise-flow-stroke{
+  background-image:
+    linear-gradient(145deg,rgba(6,39,57,.56),rgba(7,33,50,.78)),
+    conic-gradient(
+      from var(--paradise-flow-angle),
+      transparent 0deg 292deg,
+      rgba(255,122,24,.18) 300deg,
+      rgba(255,122,24,.55) 312deg,
+      var(--paradise-orange) 323deg,
+      var(--paradise-orange-hot) 334deg,
+      var(--paradise-orange-deep) 343deg,
+      rgba(255,122,24,.22) 351deg,
+      transparent 359deg 360deg
+    )!important;
+}
+
+:root[data-theme="light"] .home-note.paradise-flow-stroke{
+  background-image:
+    linear-gradient(145deg,rgba(255,255,255,.72),rgba(244,249,251,.94)),
+    conic-gradient(
+      from var(--paradise-flow-angle),
+      transparent 0deg 292deg,
+      rgba(255,122,24,.18) 300deg,
+      rgba(255,122,24,.55) 312deg,
+      var(--paradise-orange) 323deg,
+      var(--paradise-orange-hot) 334deg,
+      var(--paradise-orange-deep) 343deg,
+      rgba(255,122,24,.22) 351deg,
+      transparent 359deg 360deg
+    )!important;
+}
+
+/* Sidebar perimeter: the same orange flow, with a thinner and softer stroke. */
+.sidebar.paradise-flow-sidebar{
+  --paradise-flow-angle:0deg;
+  --paradise-flow-speed:5.4s;
+  isolation:isolate;
+}
+.sidebar.paradise-flow-sidebar::after{
+  content:"";
+  position:absolute;
+  z-index:8;
+  inset:0;
+  border:1.6px solid transparent;
+  pointer-events:none;
+  background:conic-gradient(
+    from var(--paradise-flow-angle),
+    transparent 0deg 292deg,
+    rgba(255,122,24,.16) 300deg,
+    rgba(255,122,24,.48) 312deg,
+    var(--paradise-orange) 323deg,
+    var(--paradise-orange-hot) 334deg,
+    var(--paradise-orange-deep) 343deg,
+    rgba(255,122,24,.2) 351deg,
+    transparent 359deg 360deg
+  ) border-box;
+  -webkit-mask:linear-gradient(#fff 0 0) padding-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;
+  mask-composite:exclude;
+  filter:drop-shadow(0 0 4px rgba(255,122,24,.32));
+  opacity:.88;
+  animation:paradise-orange-flow var(--paradise-flow-speed) linear infinite;
+}
+
+@keyframes paradise-orange-flow{
+  to{--paradise-flow-angle:360deg}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .paradise-flow-stroke,
+  .sidebar.paradise-flow-sidebar::after{
+    animation:none!important;
+  }
+}
+</style>
+
 </head><body>
 <div class="ambient-grid" aria-hidden="true"></div>
 <button class="scrim" id="scrim" aria-label="Tutup menu"></button>
-<aside class="sidebar" aria-label="Navigasi utama">
+<aside class="sidebar paradise-flow-sidebar" aria-label="Navigasi utama">
   <div class="brand">
     <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8 14.4 9.6 21.2 12l-6.8 2.4L12 21.2l-2.4-6.8L2.8 12l6.8-2.4L12 2.8Z"/><path d="m18.7 3 .8 2.3 2.3.8-2.3.8-.8 2.3-.8-2.3-2.3-.8 2.3-.8.8-2.3Z"/></svg></div>
     <div class="brand-copy"><b>PARADISE</b><small>OCEAN LAGOON WORKSPACE</small></div><span class="brand-status" title="Workspace aktif"></span>
@@ -359,18 +586,18 @@ body::after{background:radial-gradient(circle,rgba(31,177,153,.12),transparent 6
   </header>
   <section class="page-head"><div><div class="eyebrow" id="eyebrow">COMMAND CENTER</div><h1 id="title">Workspace overview</h1><p id="subtitle">Semua utilitas dalam satu ruang kerja yang rapi.</p></div><span class="head-tag" id="headTag">OCEAN LAGOON · v4.0</span></section>
   <section id="home">
-    <div class="welcome">
+    <div class="welcome paradise-flow-stroke">
       <div class="welcome-copy"><div class="hero-kicker"><i></i><span id="greeting">YOUR WORKSPACE IS READY</span></div><h2>One space.<br><span>Infinite flow.</span></h2><p>Temukan semua tools, kelola alur kerja, dan selesaikan tugas lebih cepat dari satu dashboard yang terintegrasi.</p><div class="hero-actions"><button class="hero-action" id="focusSearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>Explore tools</button><button class="hero-action hero-secondary" id="openFirst"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>Open workspace</button></div></div>
       <div class="hero-visual" aria-hidden="true"><div class="hero-orb"><div class="orb-core"></div><span class="orb-dot"></span></div><div class="orb-label"><b>14+</b> TOOLS CONNECTED</div></div>
     </div>
     <div class="overview-stats">
-      <div class="stat-card"><span class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span><span class="stat-copy"><b id="metricModules">14</b><small>AVAILABLE TOOLS</small></span></div>
-      <div class="stat-card"><span class="stat-icon teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m9-9H3"/><circle cx="12" cy="12" r="9"/></svg></span><span class="stat-copy"><b>Local-first</b><small>DATA SAVED IN BROWSER</small></span></div>
-      <div class="stat-card"><span class="stat-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 1 2.3 5.7L4 20"/><path d="M4 15v5h5m3-14v6l4 2"/></svg></span><span class="stat-copy"><b>Always ready</b><small>INSTANT WORKSPACE ACCESS</small></span></div>
+      <div class="stat-card paradise-flow-stroke"><span class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span><span class="stat-copy"><b id="metricModules">14</b><small>AVAILABLE TOOLS</small></span></div>
+      <div class="stat-card paradise-flow-stroke"><span class="stat-icon teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m9-9H3"/><circle cx="12" cy="12" r="9"/></svg></span><span class="stat-copy"><b>Local-first</b><small>DATA SAVED IN BROWSER</small></span></div>
+      <div class="stat-card paradise-flow-stroke"><span class="stat-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 1 2.3 5.7L4 20"/><path d="M4 15v5h5m3-14v6l4 2"/></svg></span><span class="stat-copy"><b>Always ready</b><small>INSTANT WORKSPACE ACCESS</small></span></div>
     </div>
-    <div class="section-head"><div><div class="section-label">YOUR TOOLKIT</div><h2>Choose your workspace</h2><p>Launch a utility and continue where you left off.</p></div><span class="result-pill"><i></i><span id="resultCount">14 tools available</span></span></div>
+    <div class="section-head"><div><div class="section-label">YOUR TOOLKIT</div><h2>Choose your workspace</h2><p>Launch a utility and continue where you left off.</p></div><span class="result-pill paradise-flow-stroke"><i></i><span id="resultCount">14 tools available</span></span></div>
     <div class="cards" id="cards"></div><p class="empty" id="cardEmpty" hidden>Tidak ada tool yang cocok dengan pencarian.</p>
-    <div class="home-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v1"/></svg><span>Input dan data lokal tetap tersimpan saat berpindah workspace. Beberapa fitur seperti translate dan informasi jaringan memerlukan koneksi internet.</span></div>
+    <div class="home-note paradise-flow-stroke"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v1"/></svg><span>Input dan data lokal tetap tersimpan saat berpindah workspace. Beberapa fitur seperti translate dan informasi jaringan memerlukan koneksi internet.</span></div>
   </section>
   <section id="frames" hidden aria-label="Ruang kerja script"></section>
 </main>
